@@ -3,15 +3,18 @@
 
 Implementing a simple **audible** UV index meter with the 
 DFRobot Gravity:Analog UV Sensor V2
-![UV Sensor V2](/images/UV_sensor_SKU__SEN0162.png)
+
+[[/images/UV_sensor_SKU__SEN0162.png|UV Sensor V2]]
+
 and the 
 DFRobot UNIHIKER
-![UNIHIKER](/images/UNIHIKER.png)
 
+[[/images/UNIHIKER.png|UNIHIKER]]
 
 ## Connection
 The **DFRobot Gravity:Analog UV Sensor V2** must be connected to the **UNHIKER** on **P21**:
-![P21](/images/UNIHIKER_P21.png)
+
+[[/images/UNIHIKER_P21.png|P21]]
 
 
 ```python
@@ -27,7 +30,8 @@ from pinpong.extension.unihiker import *
 ## Auxilliary Functions
 ### UV Index
 The UV index is calculated by comparing the voltage value read from the sensor to the following mapping table for the **GUVA-S12D** sensor
-![UV Index](/images/UV_index.png)
+
+[[/images/UV_index.png|UV Index]]
 
 
 ```python
@@ -67,7 +71,8 @@ def uv_level(mv):
 ```
 
 ### Risk level
-![Risk level](/images/uv-index-en.png)
+
+[[/images/uv-index-en.png|Risk level]]
 
 
 ```python
@@ -94,7 +99,8 @@ One base tone C at the beginning of each sequence followed by
 For example, if the UV index is 4 the tone sequence is C,F,F,F,F and if the UV index is 6.7 the tone sequence is C,F,F,F,F,F,A,A
 
 Represented as score the tone sequence looks like shown in the following image:
-![Score](/images/audible_uv_meter_score.png)
+
+[[/images/audible_uv_meter_score.png|Score]]
 
 
 ```python
@@ -154,7 +160,8 @@ button_a.irq(trigger=Pin.IRQ_RISING, handler=btn_a_rasing_handler)  # Trigger on
 ### GUI Setup
 
 The GUI displays the measured UV index and the associated risk level on a background image with a touch of the color associated with the risk level: 
-![Screenshot](/images/screenshot.jpg)
+
+[[/images/screenshot.jpg|Screenshot]]
 
 
 ```python
@@ -211,4 +218,4 @@ while True:
     time.sleep(1) # Wait for a second ..
 ```
 
-![Test](/images/test.jpg)
+[[/images/test.jpg|Test]]
