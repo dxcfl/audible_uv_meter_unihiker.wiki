@@ -3,15 +3,15 @@
 
 Implementing a simple **audible** UV index meter with the 
 DFRobot Gravity:Analog UV Sensor V2
-![UV Sensor V2](img/UV_sensor_SKU__SEN0162.png)
+![UV Sensor V2](/images/UV_sensor_SKU__SEN0162.png)
 and the 
 DFRobot UNIHIKER
-![UNIHIKER](img/UNIHIKER.png)h
+![UNIHIKER](/images/UNIHIKER.png)
 
 
 ## Connection
 The **DFRobot Gravity:Analog UV Sensor V2** must be connected to the **UNHIKER** on **P21**:
-![P21](img/UNIHIKER_P21.png)
+![P21](/images/UNIHIKER_P21.png)
 
 
 ```python
@@ -27,7 +27,7 @@ from pinpong.extension.unihiker import *
 ## Auxilliary Functions
 ### UV Index
 The UV index is calculated by comparing the voltage value read from the sensor to the following mapping table for the **GUVA-S12D** sensor
-![UV Index](img/UV_index.png)
+![UV Index](/images/UV_index.png)
 
 
 ```python
@@ -67,7 +67,7 @@ def uv_level(mv):
 ```
 
 ### Risk level
-![Risk level](img/uv-index-en.png)
+![Risk level](/images/uv-index-en.png)
 
 
 ```python
@@ -94,7 +94,7 @@ One base tone C at the beginning of each sequence followed by
 For example, if the UV index is 4 the tone sequence is C,F,F,F,F and if the UV index is 6.7 the tone sequence is C,F,F,F,F,F,A,A
 
 Represented as score the tone sequence looks like shown in the following image:
-![Score](img/audible_uv_meter_score.png)
+![Score](/images/audible_uv_meter_score.png)
 
 
 ```python
@@ -134,25 +134,6 @@ Board().begin() # Initialize the UNIHIKER
 gui = GUI() # Instantiate the GUI class
 ```
 
-    
-      ___________________________
-     |                           |
-     |      PinPong v0.5.1       |
-     |    Designed by DFRobot    |
-     |___________________________|
-     
-    [01] Python3.7.3 Linux-4.4.143-67-rockchip-g01bbbc5d1312-aarch64-with-debian-10.11 Board: UNIHIKER
-    selected -> board: UNIHIKER serial: /dev/ttyS3
-    [10] Opening /dev/ttyS3
-    [32] Firmata ID: 3.7
-    [22] Arduino compatible device found and connected to /dev/ttyS3
-    [40] Retrieving analog map...
-    [42] Auto-discovery complete. Found 30 Digital Pins and 30 Analog Pins
-    ------------------------------
-    All right. PinPong go...
-    ------------------------------
-
-
 ### Analog input configuration
 
 
@@ -173,7 +154,7 @@ button_a.irq(trigger=Pin.IRQ_RISING, handler=btn_a_rasing_handler)  # Trigger on
 ### GUI Setup
 
 The GUI displays the measured UV index and the associated risk level on a background image with a touch of the color associated with the risk level: 
-![Screenshot](img/screenshot.jpg)
+![Screenshot](/images/screenshot.jpg)
 
 
 ```python
@@ -230,4 +211,4 @@ while True:
     time.sleep(1) # Wait for a second ..
 ```
 
-![Test](img/test.jpg)
+![Test](/images/test.jpg)
